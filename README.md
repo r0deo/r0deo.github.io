@@ -18,7 +18,8 @@ paths, so any static host works.
 ## Publish it
 
 Every push to `main` builds the site and puts it on GitHub Pages (`.github/workflows/pages.yml`).
-The repository's Settings, Pages, Source must be set to GitHub Actions.
+Keep Settings, Pages, Source on GitHub Actions: with "Deploy from a branch", GitHub would also
+publish the unbuilt files over the finished site.
 
 ## Change the words
 
