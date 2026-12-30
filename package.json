@@ -1,0 +1,22 @@
+{
+  "name": "ali-izzaldin-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The portfolio of Ali Izzaldin, told as one more night of the thousand and one.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/aref-ruqaa": "^6.0.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.11",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}

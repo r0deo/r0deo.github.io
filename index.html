@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Izzaldin</title>
+<meta name="claude:search" content="An interactive personal portfolio for Ali Izzaldin, a software engineer in Iraq. Visitors scroll through a 3D Arabian Nights world: a palace at night, a lamplit hall, a carpet flight, a treasury of projects, an observatory of skills and a contact page set at a desert gate at dawn. Nine hidden lanterns can be lit along the way. Also a CV, resume or personal website.">
+<meta name="description" content="Ali Izzaldin is a software engineer in Iraq. A portfolio told as one more night of the thousand and one.">
+<meta name="theme-color" content="#030516">
+<meta property="og:title" content="Ali Izzaldin, software engineer in Iraq">
+<meta property="og:description" content="Most people rub the lamp. I open it to see how it works.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://r0deo.github.io/">
+<meta property="og:image" content="https://r0deo.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://r0deo.github.io/">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+  html{background:#030516;color:#f3e6cd}
+  #threshold{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:2rem;background:#030516;text-align:center;font:400 1.15rem/1.5 "Alegreya Sans",system-ui,sans-serif;padding:1.5rem}
+  #threshold p{margin:0;max-width:26ch;color:#cfc4dc}
+  #threshold svg{width:min(46vw,190px);overflow:visible}
+  #threshold path{fill:none;stroke:#e0a24e;stroke-width:1.1;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k,0));transition:stroke-dashoffset .7s cubic-bezier(.3,.7,.2,1)}
+  #threshold path+path{stroke:#4fc9bd;opacity:.75}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>#threshold,.tools,form{display:none!important}#cv{display:block!important;position:static!important;width:auto!important;height:auto!important;max-height:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#storyteller">Skip to the story</a>
+
+<div id="threshold" role="status" aria-label="Loading">
+  <svg viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+  <p>Shahrazad told stories for a thousand and one nights. This is the next one.</p>
+</div>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<div id="wicks"></div>
+
+<header class="bar">
+  <a class="mark" href="#arrival" aria-label="Ali, back to the start"><span lang="ar" dir="rtl">علي</span></a>
+  <div class="tools">
+    <button id="sound" type="button" aria-pressed="false"><span class="strings" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="word">Sound off</span></button>
+    <button id="short" type="button">Read the short version</button>
+  </div>
+</header>
+
+<nav class="moons" aria-label="Chapters">
+  <a href="#arrival"><i></i><span>The city</span></a>
+  <a href="#storyteller"><i></i><span>The storyteller</span></a>
+  <a href="#journey"><i></i><span>The journey</span></a>
+  <a href="#treasures"><i></i><span>The treasures</span></a>
+  <a href="#observatory"><i></i><span>The observatory</span></a>
+  <a href="#contact"><i></i><span>Contact me</span></a>
+</nav>
+
+<aside class="count" aria-label="Lanterns found">
+  <div class="tally"><output id="count" aria-label="0 of 9 lanterns lit"><b>0</b><b>0</b><b>0</b><b>0</b></output><span id="plain" aria-hidden="true">0 of 9</span></div>
+  <p id="note" role="status"></p>
+</aside>
+
+<main>
+  <section class="chapter" id="arrival" style="--len:330">
+    <div class="stage">
+      <h1 class="name">Ali</h1>
+      <div class="beat hero" data-in="0" data-out=".42">
+        <p class="line">Most people rub the lamp. I open it to see how it works.</p>
+        <button id="wake" type="button">
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><g class="star"></g><g class="burn"></g><path class="flame" d="M0 15C-9 15-12 7-8 0-5-5-1-7 0-17 3-9 10-5 10 4 10 11 6 15 0 15Z"/></svg>
+          <span class="label">Press and hold to wake the city</span>
+        </button>
+        <p class="role">Software engineer in Iraq</p>
+      </div>
+      <div class="beat centre low" data-in=".5" data-out=".84">
+        <p class="big">Come in. The doors know you are here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="storyteller" style="--len:520">
+    <div class="stage">
+      <div class="beat left" data-in=".02" data-out=".115">
+        <h2>The tale of the one who opened the lamp</h2>
+      </div>
+      <div class="beat left" data-in=".14" data-out=".265">
+        <h3>My work lives behind the wall</h3>
+        <p>The APIs, the queries, the jobs that run while the city sleeps. If I have done it well, nobody thinks about it.</p>
+        <p>I am a backend engineer with more than three years of building systems, APIs and SaaS products, mostly in C# and .NET.</p>
+      </div>
+      <div class="beat right" data-in=".32" data-out=".475">
+        <h3>Everything turns something else</h3>
+        <p>Touch one gear and find out what it was moving. That is the part I enjoy: seeing the whole system before changing a piece of it.</p>
+        <p>It is how I took day-to-day ownership of a telecom product’s production backend after it moved in from an outside vendor.</p>
+      </div>
+      <div class="beat left" data-in=".55" data-out=".725">
+        <h3>I keep going back to school</h3>
+        <ul class="schools">
+          <li><a href="https://certificates.cs50.io/e240055d-f04e-40d4-89b6-69e24f64252b.pdf?size=letter">Harvard CS50x</a><span>Computer science from the ground up in C, Python and SQL</span></li>
+          <li><a href="https://www.credly.com/badges/52194d17-accf-47ad-b317-ebfc0f2c4236">Meta Back-End Developer</a><span>Three months of Python, Django, databases and API security</span></li>
+          <li><a href="https://www.credential.net/413f8789-a9ee-49a3-a048-3e7e43764128">Re:Coded full-stack bootcamp</a><span>Four and a half immersive months, among the top 5% of applicants</span></li>
+        </ul>
+      </div>
+      <div class="beat left" data-in=".765" data-out=".9">
+        <h3>Before how, I ask whether</h3>
+        <p>In 2026 I joined the <a href="https://drive.google.com/file/d/1DOHTGlERMEX4TsHbSLScv80kcBxVg3MQ/view?usp=sharing">CAPAI Innovation Bootcamp</a>: finding a real business problem, testing the market, modelling the numbers and pitching the answer with a team.</p>
+        <p>Then I put the lamp back together, and light it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="journey" style="--len:620">
+    <div class="stage">
+      <div class="beat left" data-in=".015" data-out=".085">
+        <h2>The tale of the product in two cities</h2>
+      </div>
+      <article class="beat left" data-in=".105" data-out=".215">
+        <h3>The road out of Mosul</h3>
+        <p class="when">Freelance web and backend developer, remote<br>June 2023 to January 2024</p>
+        <p>Custom web applications for clients, carried through the whole development life cycle, with CS50’s principles in the saddlebag.</p>
+      </article>
+      <article class="beat left" data-in=".33" data-out=".465">
+        <h3>Dubai</h3>
+        <p class="when"><a href="https://www.linkedin.com/company/creative-advtech/">Creative Advanced Technologies</a>, .NET backend developer<br>August 2024 to January 2025</p>
+        <p>I built core backend modules for the Al-Manasa app: REST endpoints, services, validation and integrations, in Clean Architecture.</p>
+        <p>I was also the bridge between the development teams and the business stakeholders.</p>
+      </article>
+      <article class="beat left" data-in=".57" data-out=".715">
+        <h3>Baghdad</h3>
+        <p class="when"><a href="https://www.linkedin.com/company/earthlinktele/">Earthlink Telecommunications</a>, backend engineer, Al-Manasa<br>January 2025 to April 2026</p>
+        <p>The same product, now moving from an external vendor to Earthlink’s own team. I reviewed its code and architecture for the move, then led backend development day to day.</p>
+        <ul>
+          <li>TMDB integration, trailers, external providers and notifications on ASP.NET Core</li>
+          <li>Leaner async logic, EF Core queries and PostgreSQL access for a growing user base</li>
+          <li>Production issues traced with structured logging and automated tests</li>
+        </ul>
+      </article>
+      <article class="beat left" data-in=".845" data-out=".95">
+        <h3>And home again</h3>
+        <p class="when">Freelance .NET backend developer, remote<br>April 2026 to today</p>
+        <p>I turn client requirements into working products with .NET and WPF. Two of them are in the next room.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="chapter" id="treasures" style="--len:560">
+    <div class="stage">
+      <div class="beat left" data-in=".02" data-out=".115">
+        <h2>The tale of the three treasures</h2>
+      </div>
+      <article class="beat left davs" data-in=".155" data-out=".355">
+        <h3>Davs</h3>
+        <p class="what">The glass that finds the gaps</p>
+        <p>Academic organizations have to show that their files and documents meet Ministry of Higher Education requirements.</p>
+        <p>I built the SaaS platform that compares the two with AI-assisted review, finds where the evidence falls short, and reports the weak points that need attention.</p>
+        <p class="made">Independent SaaS, AI-assisted review, compliance reporting</p>
+        <p class="doors"><a class="open" href="https://app.davsplatform.org/">Open Davs</a><button class="plain peek" type="button" aria-expanded="false" hidden>See its front page</button></p>
+        <figure class="shot"><img src="./src/shots/davs.webp" width="1600" height="1000" loading="lazy" alt="The Davs home page. The headline reads: Review academic evidence for educational institutions with accuracy and speed. Below it, a review path in four steps: upload evidence, AI analysis, admin review, release report."></figure>
+        <p class="try">Move the glass over the page.</p>
+      </article>
+      <article class="beat left rebaz" data-in=".425" data-out=".625">
+        <h3>Rebaz</h3>
+        <p class="what">The menu that knows its numbers</p>
+        <p>Restaurant and café owners need to see what a dish sells for and what it costs them, side by side.</p>
+        <p>I built the web app that brings products, selling prices and unit costs into one workspace, with business sign-up and login.</p>
+        <p class="made">Web app in English, Arabic and Kurdish (Badini)</p>
+        <p class="doors"><a class="open" href="https://rebaz.onrender.com/">Open Rebaz</a><button class="plain peek" type="button" aria-expanded="false" hidden>See its front page</button></p>
+        <figure class="shot"><img src="./src/shots/rebaz.webp" width="1600" height="1000" loading="lazy" alt="The Rebaz home page. The headline reads: Know your menu. Know your numbers. A language menu is set to English."></figure>
+        <p class="try">Raise your light to raise the price.</p>
+      </article>
+      <article class="beat left taskly" data-in=".695" data-out=".9">
+        <h3>Taskly</h3>
+        <p class="what">The knot that comes undone</p>
+        <p>Technical issues and questions need one place to be submitted, followed and closed.</p>
+        <p>I contributed to feature design and application functionality, and worked with the team on a clear path from tangled to resolved.</p>
+        <p class="made">Feature design, workflow design, teamwork</p>
+        <p class="doors"><a class="open" href="https://latestclient.vercel.app/">Open Taskly</a><button class="plain peek" type="button" aria-expanded="false" hidden>See its front page</button></p>
+        <figure class="shot"><img src="./src/shots/taskly.webp" width="1600" height="1000" loading="lazy" alt="The Taskly home page. The headline reads: Submit your technical issues and queries easily! Beside it, a drawing of a support agent at a laptop."></figure>
+        <p class="try">Hold your light to the knot.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="chapter" id="observatory" style="--len:680">
+    <div class="stage">
+      <div class="beat left" data-in=".012" data-out=".088">
+        <h2>The tale of the brass sky</h2>
+        <p>Seven constellations. Every star is a tool I work with.</p>
+      </div>
+      <div class="beat left figures" data-in=".1" data-out=".945">
+        <div class="shown" id="shown"></div>
+        <div class="pick" id="pick" role="group" aria-label="Constellations"></div>
+        <p class="band">Cut into the brass band: <span id="strengths"></span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="contact" style="--len:300">
+    <div class="stage">
+      <div class="beat left wide" data-in=".3" data-out="2">
+        <h2>Contact me</h2>
+        <p class="lead">Have a job, a project or a question? Write to me here.</p>
+        <form id="letter" novalidate>
+          <label for="from">Your name</label>
+          <input id="from" name="from" autocomplete="name" maxlength="80">
+          <label for="about">Your message</label>
+          <textarea id="about" name="about" rows="3" maxlength="1200" aria-describedby="how"></textarea>
+          <p class="send"><button class="open" type="submit">Send email</button><button class="plain" type="button" id="copy">Copy message</button></p>
+          <p id="how">Your email app opens with this message ready to send.</p>
+          <p id="sent" role="status"></p>
+        </form>
+        <dl class="ways">
+          <div><dt>Email</dt><dd><a href="mailto:ali.izzaldin7@gmail.com">ali.izzaldin7@gmail.com</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ali-izz-aldin-406975298/">Connect on LinkedIn</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/r0deo">github.com/r0deo</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="cv" data-lenis-prevent aria-labelledby="cv-h">
+  <form method="dialog"><button class="plain" aria-label="Close the short version">Close</button></form>
+  <h2 id="cv-h">Ali Izzaldin</h2>
+  <p>Mid-level backend engineer (.NET and C#), software engineer and product builder in Mosul, Iraq. More than three years building backend systems, APIs and SaaS products.</p>
+  <p><a href="mailto:ali.izzaldin7@gmail.com">ali.izzaldin7@gmail.com</a>, <a href="https://www.linkedin.com/in/ali-izz-aldin-406975298/">LinkedIn</a>, <a href="https://github.com/r0deo">GitHub</a></p>
+  <h3>Experience</h3>
+  <dl>
+    <dt>.NET backend developer, freelance</dt><dd>April 2026 to today, remote. Davs, Rebaz, and client features in .NET and WPF.</dd>
+    <dt>Backend engineer, Al-Manasa, Earthlink Telecommunications</dt><dd>January 2025 to April 2026, Baghdad. Led day-to-day backend development and architecture after the product moved in-house.</dd>
+    <dt>.NET backend developer, Creative Advanced Technologies</dt><dd>August 2024 to January 2025, Dubai. Core backend modules for Al-Manasa in Clean Architecture.</dd>
+    <dt>Web and backend developer, freelance</dt><dd>June 2023 to January 2024, remote. Custom web applications through the full life cycle.</dd>
+  </dl>
+  <h3>Projects</h3>
+  <dl>
+    <dt><a href="https://app.davsplatform.org/">Davs</a></dt><dd>AI-assisted compliance review for academic organizations.</dd>
+    <dt><a href="https://rebaz.onrender.com/">Rebaz</a></dt><dd>Menu, pricing and unit-cost management for restaurants and cafés.</dd>
+    <dt><a href="https://latestclient.vercel.app/">Taskly</a></dt><dd>Technical issue management, built with a team.</dd>
+  </dl>
+  <h3>Skills</h3>
+  <dl>
+    <dt>.NET backend</dt><dd>C#, ASP.NET Core, .NET 6/8, Web API, Entity Framework Core, LINQ, WPF</dd>
+    <dt>Architecture and APIs</dt><dd>Clean Architecture, CQRS, REST, Swagger/OpenAPI, JWT authentication</dd>
+    <dt>Data and background jobs</dt><dd>PostgreSQL, SQL Server, MongoDB, Redis, Hangfire</dd>
+    <dt>Testing and quality</dt><dd>xUnit, Moq, unit and integration testing, Postman, production debugging</dd>
+    <dt>DevOps and tools</dt><dd>Docker, GitLab CI/CD, Git, GitHub, Serilog, Visual Studio, VS Code</dd>
+    <dt>Ways of working</dt><dd>Jira, Agile/Scrum, code reviews, working with business stakeholders</dd>
+    <dt>Other backends</dt><dd>Python, Django, Node.js, Express.js</dd>
+  </dl>
+  <h3>Learning</h3>
+  <dl>
+    <dt>CAPAI Innovation Bootcamp</dt><dd>2026. Innovation and product development.</dd>
+    <dt>Harvard CS50x, Meta Back-End Developer, Re:Coded full-stack bootcamp</dt><dd>Certificates are linked in the storyteller’s hall.</dd>
+    <dt>Languages</dt><dd>Arabic (native), English (advanced).</dd>
+  </dl>
+</dialog>
+
+<dialog id="ninth" data-lenis-prevent aria-labelledby="ninth-h">
+  <canvas aria-hidden="true"></canvas>
+  <div>
+    <h2 id="ninth-h">The thousand and second night</h2>
+    <p>Shahrazad had run out of stories, so the king asked for one that had not happened yet. She thought about it, and set a place for whoever had lit the lanterns.</p>
+    <p>You found all nine. In binary, nine is 1001. Write to me with that number in the subject line, and I will know how carefully you look at things.</p>
+    <p><a class="open" href="mailto:ali.izzaldin7@gmail.com?subject=1001">Write to me</a></p>
+    <form method="dialog"><button class="plain">Close</button></form>
+  </div>
+</dialog>
+
+<div id="ember" aria-hidden="true"><i></i><svg viewBox="-50 -50 100 100"></svg></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html><style>body{margin:0;background:#000}canvas{position:fixed;inset:0;width:100%;height:100%}</style><canvas id="c"></canvas>
+<script type="module">
+import '@fontsource/aref-ruqaa/latin-400.css'
+import '@fontsource/aref-ruqaa/arabic-700.css'
+import {World,pickQuality} from '/src/world/World.js'
+const q=new URLSearchParams(location.search),name=q.get('set')||'city'
+await Promise.all([document.fonts.load('400 100px "Aref Ruqaa"'),document.fonts.load('700 100px "Aref Ruqaa"','عمل')])
+const Q={...pickQuality(),dpr:+(q.get('dpr')||1)}
+const w=window.w=new World(document.getElementById('c'),Q,false)
+w.bakeEnvironment()
+const mod=await import(`/src/world/sets/${name}.js`)
+await w.add(new (Object.values(mod)[0])(Q,w))
+window.shot=(p,wake=1,px=.2,py=.1,n=6)=>{w.tTarget=w.t=p;w.wake=wake;w.ptr.set(px,py);w.ptrS.set(px,py);w.lampOn=1;w.lastMove=1e9;w.time=w.time||7;for(let i=0;i<n;i++){w.time+=.5;w.t=p;w.lastMove=w.time;w.frame(.5,true)}return w.renderer.info.render}
+window.ready=true
+</script>
